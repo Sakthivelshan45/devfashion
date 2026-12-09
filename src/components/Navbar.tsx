@@ -11,7 +11,7 @@ const navLinks = [
   { name: "About", href: "/about" },
   { name: "Classes", href: "/classes" },
   { name: "Services", href: "/services" },
-  { name: "Jewelry", href: "/jewelry", badge: "NEW" },
+  { name: "jewellery", href: "/jewelry", badge: "NEW" },
   { name: "Gallery", href: "/gallery" },
   { name: "Contact", href: "/contact" },
   { name: "Reviews", href: "/reviews" },

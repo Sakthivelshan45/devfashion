@@ -309,7 +309,7 @@ export default function JewelryPage() {
     setLikedItems((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  // Filter jewelry catalog based on category and occasion
+  // Filter jewellery catalog based on category and occasion
   const filteredCatalog = jewelryCatalog.filter((item) => {
     const matchesCategory = activeCategory === "All Collections" || item.category === activeCategory;
     const matchesOccasion = !activeOccasion || item.occasion === activeOccasion;
@@ -344,12 +344,12 @@ export default function JewelryPage() {
             Jewellery for the woman who leads.
           </h1>
 
-          <p className="text-stone-100 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">Rent high-impact designer jewelry for events where blending in isn't an option!</p>
+          <p className="text-stone-100 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">Rent high-impact designer jewellery for events where blending in isn't an option!</p>
 
           <div className="h-[1.5px] w-20 bg-gold-500 mx-auto mb-6" />
 
           <p className="text-stone-100 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Why not steal the spotlight at your next big event? Elevate your look with high-end jewelry you can rent anytime and experience luxury that fits your lifestyle!
+            Why not steal the spotlight at your next big event? Elevate your look with high-end jewellery you can rent anytime and experience luxury that fits your lifestyle!
           </p>
         </div>
 
