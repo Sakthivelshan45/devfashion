@@ -1,9 +1,22 @@
 import { Truck, PackageCheck, MapPin, Clock } from "lucide-react";
+import type { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Shipping & Delivery Policy",
   description:
     "Learn about Dev Fashion's shipping, order processing, delivery timelines, and order handling.",
+  alternates: {
+    canonical: "https://www.devfashion.in/shipping",
+  },
+  openGraph: {
+    title: "Shipping & Delivery Policy | Dev Fashion",
+    description:
+      "Learn about Dev Fashion's shipping, order processing, delivery timelines, and order handling.",
+    url: "https://www.devfashion.in/shipping",
+    siteName: "Dev Fashion",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function ShippingPolicyPage() {

@@ -1,8 +1,21 @@
 import { FileText, RotateCcw, AlertTriangle, Truck } from "lucide-react";
+import type { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: "Read the service terms, complimentary alterations timelines, measurement liabilities, fabric care guidelines, and international delivery rules of Dev Fashion.",
+  alternates: {
+    canonical: "https://www.devfashion.in/terms",
+  },
+  openGraph: {
+    title: "Terms & Conditions | Dev Fashion",
+    description:
+      "Read the service terms, complimentary alterations timelines, measurement liabilities, fabric care guidelines, and international delivery rules of Dev Fashion.",
+    url: "https://www.devfashion.in/terms",
+    siteName: "Dev Fashion",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function TermsPage() {

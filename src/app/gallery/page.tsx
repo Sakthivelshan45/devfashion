@@ -1,8 +1,21 @@
 import GalleryLightbox from "@/components/GalleryLightbox";
+import type { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Bespoke Design Gallery",
   description: "Browse through our collection of premium bridal blouses, custom designer wear, party wear outfits, and traditional designs.",
+  keywords: ["bridal blouse design gallery", "Aari work designs", "custom designer wear", "bridal fashion Coimbatore"],
+  alternates: {
+    canonical: "https://gallery.devfashion.in/",
+  },
+  openGraph: {
+    title: "Bespoke Design Gallery | Dev Fashion",
+    description: "Browse through our collection of premium bridal blouses, custom designer wear, party wear outfits, and traditional designs.",
+    url: "https://gallery.devfashion.in/",
+    siteName: "Dev Fashion",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function GalleryPage() {

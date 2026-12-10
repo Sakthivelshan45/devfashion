@@ -547,11 +547,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import { Sparkles, Scissors, Ruler, Gem, ArrowRight, ShieldCheck } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "About Our Brand",
   description: "Learn more about the craftsmanship, heritage, and tailor expertise of Dev Fashion boutique. Handcrafted luxury designer wear for global buyers.",
+  keywords: ["Dev Fashion about", "bridal blouse craftsmanship", "boutique heritage", "Coimbatore fashion designer"],
+  alternates: {
+    canonical: "https://about.devfashion.in/",
+  },
+  openGraph: {
+    title: "About Our Brand | Dev Fashion",
+    description: "Learn more about the craftsmanship, heritage, and tailor expertise of Dev Fashion boutique. Handcrafted luxury designer wear for global buyers.",
+    url: "https://about.devfashion.in/",
+    siteName: "Dev Fashion",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 const stats = [

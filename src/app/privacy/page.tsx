@@ -1,8 +1,21 @@
 import { ShieldCheck, Lock, EyeOff, Key } from "lucide-react";
+import type { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Learn how Dev Fashion protects your personal information, design copyrights, and measurement records securely and confidentially.",
+  alternates: {
+    canonical: "https://www.devfashion.in/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | Dev Fashion",
+    description:
+      "Learn how Dev Fashion protects your personal information, design copyrights, and measurement records securely and confidentially.",
+    url: "https://www.devfashion.in/privacy",
+    siteName: "Dev Fashion",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function PrivacyPage() {

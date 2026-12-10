@@ -1,26 +1,46 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight, Phone, MessageSquare, ChevronRight, Sparkles } from "lucide-react";
 
 const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Classes", href: "/classes" },
-  { name: "Services", href: "/services" },
-  { name: "jewellery", href: "/jewelry", badge: "NEW" },
-  { name: "Gallery", href: "/gallery" },
-  { name: "Contact", href: "/contact" },
-  { name: "Reviews", href: "/reviews" },
+  { name: "Home", href: "https://devfashion.in/", path: "/", hostname: "devfashion.in" },
+  { name: "About", href: "https://about.devfashion.in/", path: "/about", hostname: "about.devfashion.in" },
+  { name: "Classes", href: "https://classes.devfashion.in/", path: "/classes", hostname: "classes.devfashion.in" },
+  { name: "Services", href: "https://services.devfashion.in/", path: "/services", hostname: "services.devfashion.in" },
+  { name: "jewellery", href: "https://jewelry.devfashion.in/", path: "/jewelry", hostname: "jewelry.devfashion.in", badge: "NEW" },
+  { name: "Gallery", href: "https://gallery.devfashion.in/", path: "/gallery", hostname: "gallery.devfashion.in" },
+  { name: "Contact", href: "https://contact.devfashion.in/", path: "/contact", hostname: "contact.devfashion.in" },
+  { name: "Reviews", href: "https://reviews.devfashion.in/", path: "/reviews", hostname: "reviews.devfashion.in" },
 ];
+
+const subscribeToHostname = () => () => {};
+const getHostnameSnapshot = () => window.location.hostname;
+const getServerHostnameSnapshot = () => "";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const hostname = useSyncExternalStore(
+    subscribeToHostname,
+    getHostnameSnapshot,
+    getServerHostnameSnapshot,
+  );
   const pathname = usePathname();
+  const isMainHostname =
+    hostname === "devfashion.in" || hostname === "www.devfashion.in";
+  const isLinkActive = (link: (typeof navLinks)[number]) => {
+    if (link.name === "Home") {
+      return isMainHostname && pathname === "/";
+    }
+    return (
+      hostname === link.hostname ||
+      (isMainHostname && pathname === link.path)
+    );
+  };
 
   // Handle navbar background blur on scroll
   useEffect(() => {
@@ -68,7 +88,7 @@ export default function Navbar() {
         <div className="site-container">
           <div className="flex justify-between items-center w-full">
             {/* Logo with official brand image */}
-            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <Link href="https://devfashion.in/" className="flex items-center gap-2.5 group shrink-0">
               <div className="relative h-10 w-10 sm:h-11 sm:w-11 overflow-hidden rounded-full border border-gold-300 shadow-sm shrink-0 bg-white p-0.5">
                 <Image
                   src="/logo.jpg"
@@ -91,7 +111,7 @@ export default function Navbar() {
             {/* Desktop Navigation — Centered with responsive gap (gap-2.5 on tablet lg, gap-8 on desktop xl) */}
             <nav className="hidden lg:flex items-center gap-2.5 xl:gap-8">
               {navLinks.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive = isLinkActive(link);
                 return (
                   <Link
                     key={link.name}
@@ -119,7 +139,7 @@ export default function Navbar() {
             {/* Desktop CTA Button */}
             <div className="hidden lg:block shrink-0">
               <Link
-                href="/contact#booking"
+                href="https://contact.devfashion.in/#booking"
                 className="inline-flex items-center gap-1.5 xl:gap-2 px-3 xl:px-5 py-2 xl:py-2.5 bg-stone-900 text-white hover:bg-gold-600 hover:text-white text-[9.5px] xl:text-[11px] font-semibold tracking-[0.12em] xl:tracking-[0.2em] uppercase transition-all duration-300 shadow-sm border border-stone-900 hover:border-gold-600"
               >
                 Book Consultation
@@ -202,7 +222,7 @@ export default function Navbar() {
           </div>
 
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = isLinkActive(link);
             return (
               <Link
                 key={link.name}
@@ -231,7 +251,7 @@ export default function Navbar() {
         {/* Drawer Bottom Quick Contact CTAs */}
         <div className="p-6 border-t border-gold-150 bg-stone-50 space-y-3">
           <Link
-            href="/contact#booking"
+            href="https://contact.devfashion.in/#booking"
             onClick={handleLinkClick}
             className="w-full flex items-center justify-center gap-2 px-5 py-3.5 bg-stone-900 text-white hover:bg-gold-600 text-xs font-semibold tracking-widest uppercase transition-all shadow-md"
           >

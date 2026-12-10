@@ -2944,24 +2944,24 @@ function PaymentChip({ method }: { method: PaymentMethod }) {
 }
 
 const QUICK_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
-  { label: "Reviews", href: "/reviews" },
+  { label: "Home", href: "https://devfashion.in/" },
+  { label: "About", href: "https://about.devfashion.in/" },
+  { label: "Gallery", href: "https://gallery.devfashion.in/" },
+  { label: "Contact", href: "https://contact.devfashion.in/" },
+  { label: "Reviews", href: "https://reviews.devfashion.in/" },
 ];
 
 const SERVICE_LINKS = [
-  { label: "Custom Blouse Stitching", href: "/services" },
-  { label: "Bridal Wear Design", href: "/services" },
-  { label: "Designer Saree Blouses", href: "/services" },
-  { label: "Alteration Services", href: "/services" },
+  { label: "Custom Blouse Stitching", href: "https://services.devfashion.in/" },
+  { label: "Bridal Wear Design", href: "https://services.devfashion.in/" },
+  { label: "Designer Saree Blouses", href: "https://services.devfashion.in/" },
+  { label: "Alteration Services", href: "https://services.devfashion.in/" },
 ];
 
 const STUDIO_LINKS = [
-  { label: "Tailoring Classes", href: "/classes" },
-  { label: "Jewelry Rental", href: "/jewelry" },
-  { label: "Book Consultation", href: "/contact#booking" },
+  { label: "Tailoring Classes", href: "https://classes.devfashion.in/" },
+  { label: "Jewelry Rental", href: "https://jewelry.devfashion.in/" },
+  { label: "Book Consultation", href: "https://contact.devfashion.in/#booking" },
 ];
 
 /* Old footer look: dark #0F0E0D, gold #C5A059, stone-300 text */
@@ -3850,7 +3850,7 @@ export default function Footer() {
 
           {/* Brand + promise */}
           <div className="col-span-2 flex flex-col space-y-6 lg:col-span-1">
-            <Link href="/" className="group inline-flex items-center gap-3.5 self-start">
+            <Link href="https://devfashion.in/" className="group inline-flex items-center gap-3.5 self-start">
               <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#C5A059]/60 bg-[#161514] p-0.5 shadow-sm">
                 <Image
                   src="/logo.jpg"
@@ -3885,13 +3885,13 @@ export default function Footer() {
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <Link
-                href="/gallery"
+                href="https://gallery.devfashion.in/"
                 className="inline-flex min-h-11 items-center justify-center border border-[#C5A059]/50 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-stone-200 transition-all duration-300 hover:border-[#C5A059] hover:text-[#C5A059] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
               >
                 Explore Our Designs
               </Link>
               <Link
-                href="/contact#booking"
+                href="https://contact.devfashion.in/#booking"
                 className="inline-flex min-h-11 items-center justify-center border border-[#C5A059] bg-[#C5A059] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-stone-950 transition-all duration-300 hover:border-white hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
               >
                 Book a Consultation
